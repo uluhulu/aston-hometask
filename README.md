@@ -1,18 +1,53 @@
-## Getting Started
+# aston-hometask
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+Учебное задание: неизменяемый (immutable) класс с полем изменяемого типа.
 
-## Folder Structure
+## Описание
 
-The workspace contains two folders by default, where:
+- `MutableAddress` — изменяемый класс (поле `city`, есть сеттер).
+- `ImmutablePerson` — неизменяемый класс с полями `name` и `address`. Поле `address` имеет изменяемый тип, поэтому оно защищено копированием.
+- `App` — демонстрация: показывает, что состояние `ImmutablePerson` не меняется ни через исходный объект, ни через объект из геттера.
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+## Структура проекта
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+```
+src/
+└── ru/aston/hometask/
+    ├── App.java
+    ├── ImmutablePerson.java
+    └── MutableAddress.java
+```
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+## Применённые техники immutable
 
-## Dependency Management
+- Класс объявлен `final`.
+- Все поля `private final`.
+- Нет сеттеров.
+- Защитная копия изменяемого поля в конструкторе.
+- Защитная копия изменяемого поля в геттере.
+- Конструктор копирования в `MutableAddress`.
+- Проверки на `null` через `Objects.requireNonNull`.
+- Переопределены `equals`, `hashCode`, `toString`.
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+## Запуск
+
+Из корня проекта:
+
+```bash
+javac -d bin src/ru/aston/hometask/*.java
+java -cp bin ru.aston.hometask.App
+```
+
+Или кнопкой **Run** над методом `main` в VS Code.
+
+Требуется Java 16+ (используется pattern matching для `instanceof`).
+
+## Ожидаемый результат
+
+Во всех трёх строках город остаётся `Москва`:
+
+```
+Исходно:        ImmutablePerson{name='Юлия', address=MutableAddress{city='Москва'}}
+После original: ImmutablePerson{name='Юлия', address=MutableAddress{city='Москва'}}
+После геттера:  ImmutablePerson{name='Юлия', address=MutableAddress{city='Москва'}}
+```
